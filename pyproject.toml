@@ -1,14 +1,47 @@
 [project]
-name = "semicon-exp"
-version = "0.1.0"
-description = "Row-sampled line and polar dashboard plotting for semiconductor training data"
+name = "semiconinterp"
+version = "1.0.0"
+description = "Physics-informed autoencoders (PIAE) and a physics-supervised conditional VAE (CVAE) for parasitic parameter extraction from S-parameters of GaN-based III-V self-switching nanodiodes."
+readme = "README.md"
 requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Sampriti Mitra" },
+    { name = "Soumyadeep Bose" },
+    { name = "Srijita Chatterjee" },
+    { name = "Sourjya Mukherjee" },
+]
+keywords = [
+    "physics-informed-machine-learning",
+    "semiconductor-device-modeling",
+    "s-parameters",
+    "variational-autoencoder",
+    "mechanistic-interpretability",
+    "GaN",
+    "III-V-semiconductors",
+    "RF-microwave",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
-    "matplotlib>=3.10.0",
     "numpy>=2.2.0",
     "pandas>=2.2.0",
     "scikit-learn>=1.6.0",
+    "scipy>=1.14.0",
+    "matplotlib>=3.10.0",
+    "seaborn>=0.13.0",
+    "torch>=2.3.0",
+    "scikit-rf>=1.4.0",
+    "gdown>=5.2.0",          # only needed for the legacy GDrive fallback — see §2 below
 ]
+
+[project.urls]
+Repository = "https://github.com/soumyadeepbose/semiconinterp"
+Thesis = "https://github.com/soumyadeepbose/semiconinterp/blob/main/docs/thesis.pdf"
 
 [tool.uv]
 package = false
