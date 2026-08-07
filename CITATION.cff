@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "Physics-Informed Autoencoders for Parasitic Extraction in III-V Semiconductor Diodes"
+authors:
+  - family-names: Mitra
+    given-names: Sampriti
+  - family-names: Chatterjee
+    given-names: Srijita
+  - family-names: Mukherjee
+    given-names: Sourjya
+  - family-names: Bose
+    given-names: Soumyadeep
+date-released: 2026-05-19
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/soumyadeepbose/semiconinterp"
+type: software
