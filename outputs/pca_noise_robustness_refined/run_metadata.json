@@ -1,0 +1,72 @@
+{
+  "noise_model": "independent Gaussian noise on raw real and imaginary S-parameter features",
+  "noise_seed": 42,
+  "noise_draws_per_nonzero_level": 5,
+  "noise_relative_rms_levels": [
+    0.0,
+    1e-08,
+    3e-08,
+    1e-07,
+    3e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001
+  ],
+  "raw_training_rms": 0.5668518980938781,
+  "training_ra_first_quartile_ohm": 32.33232498168945,
+  "device": "cpu",
+  "torch_version": "2.6.0+cpu",
+  "checks": {
+    "train_max_abs_score_difference": 9.418932798155311e-07,
+    "heldout_max_abs_score_difference": 4.6805772058178263e-07,
+    "10pc_max_abs_clean_prediction_difference": 2.6702880859375e-05,
+    "20pc_max_abs_clean_prediction_difference": 3.62396240234375e-05
+  },
+  "input_files": {
+    "raw": {
+      "path": "E:\\research_works\\semiconinterp\\data\\raw\\data.npz",
+      "sha256": "e63a887a607a74d159fc1f4931447e2fe356559cd696ebf4abc31e71c9c6c808"
+    },
+    "ablation_config": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\pca_component_ablation\\run_metadata.json",
+      "sha256": "137a8b35d7564fa4b90dddadbf5da44eebaa230e64227ec00ac270e7f726db88"
+    },
+    "clean_predictions": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\pca_component_ablation\\test_predictions.csv",
+      "sha256": "5ced8de052f81cd49aaa0d67a98af5625f94a2f3cc04d43634425fde9ce47ca7"
+    },
+    "10pc": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\pca_component_ablation\\matched_mlp_10pc.pt",
+      "sha256": "66bc7e6ad259d75110f070fa57f5412b3530eb5880347e53df669ce9ad02f8c3"
+    },
+    "20pc": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\pca_component_ablation\\matched_mlp_20pc.pt",
+      "sha256": "321c5ececbc2cea8a3ecdd530796500e477ff83c7f6572b6da93cd7c98b13f06"
+    },
+    "ssec_pca_final_v2.csv": {
+      "path": "E:\\research_works\\semiconinterp\\data\\processed\\ssec_pca_final_v2.csv",
+      "sha256": "69ba31e93523e127f6aff6e485e04beee22afe7891244dbbcfd008d05b9128dc"
+    },
+    "ssec_pca_30pc_diag.csv": {
+      "path": "E:\\research_works\\semiconinterp\\data\\processed\\ssec_pca_30pc_diag.csv",
+      "sha256": "755c11b35a674195bea04e8a21e4e4a749124e6b0460473d94d2098e576baa7f"
+    },
+    "pca_score_scaler_params.npz": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\pca_score_scaler_params.npz",
+      "sha256": "5e695ca4d6e0f9affa26dfc6dd02b381dce0bdf074326bb4d302e61d1f6affd0"
+    },
+    "split_train_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_train_idx.npy",
+      "sha256": "bbe7b51fce9839acc884ef9b4ecb61dc2735ee7c80ae6a0aa0fe9310fab9e71f"
+    },
+    "split_val_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_val_idx.npy",
+      "sha256": "ae4f12233c15f4e64dd6f419277cda0c7cf8d4533247ce75cab5d265d7bedc5e"
+    },
+    "split_test_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_test_idx.npy",
+      "sha256": "8032e919e1d5b69d4ee72b0093009f783f3678f4d30f863fa7df443c8220fbe3"
+    }
+  }
+}

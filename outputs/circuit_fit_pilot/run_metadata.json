@@ -1,0 +1,121 @@
+{
+  "forward_model": "Provisional independent reconstruction of thesis Figure 3; executed ADS netlist not available",
+  "comparison_sources": {
+    "drive_archive": "Primary Drive archive, labels and spectra as stored",
+    "figure3_control": "Same parameter labels and noise draws, ideal spectra from the provisional forward evaluator"
+  },
+  "seed": 42,
+  "relative_noise": 1e-06,
+  "raw_noise_sd": 5.668518980938782e-07,
+  "frequency_points": 435,
+  "frequency_min_hz": 40000000.0,
+  "frequency_max_hz": 43440000000.0,
+  "scipy_version": "1.15.2",
+  "bounds": {
+    "Rbv": [
+      1000.0,
+      20000.0
+    ],
+    "Cbv": [
+      50.0,
+      200.0
+    ],
+    "Rdv": [
+      2000.0,
+      25000.0
+    ],
+    "Ldv": [
+      1.0,
+      10.0
+    ],
+    "Cdv": [
+      0.5,
+      5.0
+    ],
+    "Rav": [
+      10.0,
+      100.0
+    ]
+  },
+  "starts_log_scaled": [
+    [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    [
+      0.4739926239614739,
+      0.13715911715894988,
+      0.5764080076769097,
+      0.18582020092597606,
+      0.8799171879356541,
+      0.47265757099112593
+    ],
+    [
+      0.768044715761911,
+      0.16643220417942822,
+      0.6003074638581662,
+      0.24236095479192266,
+      0.47893858936462885,
+      0.38568124705589424
+    ],
+    [
+      0.3484418849550006,
+      0.6986415452104511,
+      0.10735988066766922,
+      0.7848654377696781,
+      0.801728656616653,
+      0.17422432290494722
+    ]
+  ],
+  "training_quartiles_ra_ld": [
+    [
+      32.33232498168945,
+      3.240857422351837
+    ],
+    [
+      77.63999938964844,
+      7.732397556304932
+    ]
+  ],
+  "archive_agreement": {
+    "raw_feature_rmse": 7.31196271509115e-07,
+    "S11_complex_rmse": 3.7588400964787135e-07,
+    "S21_complex_rmse": 2.2398500184439357e-08,
+    "S22_complex_rmse": 1.751027539273302e-06
+  },
+  "piae_replay_fixed_ld_nh": 5.512500047683716,
+  "input_files": {
+    "raw": {
+      "path": "E:\\research_works\\semiconinterp\\data\\raw\\data.npz",
+      "sha256": "e63a887a607a74d159fc1f4931447e2fe356559cd696ebf4abc31e71c9c6c808"
+    },
+    "projection_run": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\pca_noise_robustness_refined\\run_metadata.json",
+      "sha256": "3d0cab59915363577e58faac0c57bbdb3a270a06693f1c7d21adbb355f8eb39c"
+    },
+    "train": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_train_idx.npy",
+      "sha256": "bbe7b51fce9839acc884ef9b4ecb61dc2735ee7c80ae6a0aa0fe9310fab9e71f"
+    },
+    "test": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_test_idx.npy",
+      "sha256": "8032e919e1d5b69d4ee72b0093009f783f3678f4d30f863fa7df443c8220fbe3"
+    },
+    "projection": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\pca_noise_robustness_refined\\pca20_projection.npz",
+      "sha256": "18507c2790fdb22c564bc7167388c92e609b507acd87c3b58e06ee6f891fbbae"
+    },
+    "piae_predictions": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\csv\\piae\\piae_parity_test.csv",
+      "sha256": "f1943822307cb0bd767ccce099b339b7e4067b1b65265afd0fa5ce14c3e53a52"
+    },
+    "cvae_predictions": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\csv\\cvae\\cvae_parity_test.csv",
+      "sha256": "bef740b40fd01473387a8d0d8e4ba70b5f9aba27f74fa94050b58775195d078f"
+    }
+  }
+}

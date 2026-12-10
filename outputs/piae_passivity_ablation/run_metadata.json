@@ -1,0 +1,78 @@
+{
+  "input_files": {
+    "ssec_pca_final_v2.csv": {
+      "path": "E:\\research_works\\semiconinterp\\data\\processed\\ssec_pca_final_v2.csv",
+      "sha256": "69ba31e93523e127f6aff6e485e04beee22afe7891244dbbcfd008d05b9128dc"
+    },
+    "pca_score_scaler_params.npz": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\pca_score_scaler_params.npz",
+      "sha256": "5e695ca4d6e0f9affa26dfc6dd02b381dce0bdf074326bb4d302e61d1f6affd0"
+    },
+    "V_pca_bridge.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\V_pca_bridge.npy",
+      "sha256": "5f6deaaf21bf060480b6fd68a9c0e819a4f8b9147ceda03c0150e90cb2b7504a"
+    },
+    "mu_scaler_bridge.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\mu_scaler_bridge.npy",
+      "sha256": "5ce2b0751f241827f3abdb85c734f277dc3f322938705df151ab3212e8ab9297"
+    },
+    "std_scaler_bridge.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\std_scaler_bridge.npy",
+      "sha256": "dbc8e909d43387b15a677a8f56089976fd5781196a66a1b1077bed89cb3394c6"
+    },
+    "scaler_mean_bridge.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\scaler_mean_bridge.npy",
+      "sha256": "8989a0e1357d8dd1ad161f60a0395cebc6d08804b9768e80aeb7d03e34ca62f8"
+    },
+    "split_train_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_train_idx.npy",
+      "sha256": "bbe7b51fce9839acc884ef9b4ecb61dc2735ee7c80ae6a0aa0fe9310fab9e71f"
+    },
+    "split_val_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_val_idx.npy",
+      "sha256": "ae4f12233c15f4e64dd6f419277cda0c7cf8d4533247ce75cab5d265d7bedc5e"
+    },
+    "split_test_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_test_idx.npy",
+      "sha256": "8032e919e1d5b69d4ee72b0093009f783f3678f4d30f863fa7df443c8220fbe3"
+    }
+  },
+  "seed": 42,
+  "epochs": 500,
+  "device": "cpu",
+  "torch_version": "2.11.0+cpu",
+  "cpu_threads": 4,
+  "input_dim": 10,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "augmentation_std": 0.05,
+  "targets": [
+    "Rbv",
+    "Cbv",
+    "Rdv",
+    "Cdv",
+    "Rav"
+  ],
+  "target_weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    5.0
+  ],
+  "passivity_ramp_epochs": 200,
+  "sigma_tolerance": 1e-06,
+  "checkpoint_metric": "validation MAPE across the five targets",
+  "runs": {
+    "passivity_on": {
+      "max_passivity_weight": 5.0,
+      "best_epoch": 366,
+      "best_val_mape_pct": 5.281070422321018
+    },
+    "passivity_off": {
+      "max_passivity_weight": 0.0,
+      "best_epoch": 348,
+      "best_val_mape_pct": 5.26816955107726
+    }
+  }
+}

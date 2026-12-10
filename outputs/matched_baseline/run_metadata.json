@@ -1,0 +1,87 @@
+{
+  "input_files": {
+    "pca_scores": {
+      "path": "E:\\research_works\\semiconinterp\\data\\processed\\ssec_pca_final_v2.csv",
+      "sha256": "69ba31e93523e127f6aff6e485e04beee22afe7891244dbbcfd008d05b9128dc"
+    },
+    "pca_score_scaler": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\pca_score_scaler_params.npz",
+      "sha256": "5e695ca4d6e0f9affa26dfc6dd02b381dce0bdf074326bb4d302e61d1f6affd0"
+    },
+    "train_split": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_train_idx.npy",
+      "sha256": "bbe7b51fce9839acc884ef9b4ecb61dc2735ee7c80ae6a0aa0fe9310fab9e71f"
+    },
+    "validation_split": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_val_idx.npy",
+      "sha256": "ae4f12233c15f4e64dd6f419277cda0c7cf8d4533247ce75cab5d265d7bedc5e"
+    },
+    "test_split": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_test_idx.npy",
+      "sha256": "8032e919e1d5b69d4ee72b0093009f783f3678f4d30f863fa7df443c8220fbe3"
+    },
+    "piae_predictions": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\csv\\piae\\piae_parity_test.csv",
+      "sha256": "f1943822307cb0bd767ccce099b339b7e4067b1b65265afd0fa5ce14c3e53a52"
+    },
+    "cvae_predictions": {
+      "path": "E:\\research_works\\semiconinterp\\outputs\\csv\\cvae\\cvae_parity_test.csv",
+      "sha256": "bef740b40fd01473387a8d0d8e4ba70b5f9aba27f74fa94050b58775195d078f"
+    }
+  },
+  "device": "cpu",
+  "torch_version": "2.11.0+cpu",
+  "seed": 42,
+  "epochs": 500,
+  "cpu_threads": 4,
+  "input_dim": 10,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "min_learning_rate": 1e-05,
+  "gradient_clip": 1.0,
+  "augmentation_std": 0.05,
+  "targets": [
+    "Rbv",
+    "Cbv",
+    "Rdv",
+    "Cdv",
+    "Rav"
+  ],
+  "target_weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    5.0
+  ],
+  "target_scaling": {
+    "Rbv": {
+      "mean": 3.9347616884788597,
+      "scale": 0.3083459009749729,
+      "log10": true
+    },
+    "Cbv": {
+      "mean": 2.06587348451827,
+      "scale": 0.16584554414185232,
+      "log10": true
+    },
+    "Rdv": {
+      "mean": 4.060121612289386,
+      "scale": 0.27335002018007326,
+      "log10": true
+    },
+    "Cdv": {
+      "mean": 2.760525331573827,
+      "scale": 1.3016899453017332,
+      "log10": false
+    },
+    "Rav": {
+      "mean": 55.03629160554068,
+      "scale": 26.033863530872306,
+      "log10": false
+    }
+  },
+  "best_epoch": 498,
+  "best_val_smape_pct": 4.090964549169987
+}

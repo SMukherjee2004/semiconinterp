@@ -44,6 +44,8 @@ TARGET_COLS  = ['Rbv', 'Cbv', 'Rdv', 'Cdv', 'Rav']
 LOG_TARGETS  = ['Rbv', 'Cbv', 'Rdv']        # Cdv and Rav stay in linear space
 PHYS_WEIGHTS = [1.0, 1.0, 1.0, 1.0, 5.0]   # Rav gets extra weight
 AUG_SIGMA    = 0.05   # std-dev of Gaussian noise added to normalised PCA scores during training
+PASSIVITY_WEIGHT = 5.0
+PASSIVITY_RAMP_EPOCHS = 200
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -210,17 +212,18 @@ def passivity_loss(X: torch.Tensor, Nf: int = NF) -> torch.Tensor:
     return l1 + l2 + l3
 
 
-def _ramp(epoch, max_epoch=200):
+def _ramp(epoch, max_epoch=PASSIVITY_RAMP_EPOCHS):
     if epoch >= max_epoch: return 1.0
     return 0.5 * (1.0 - math.cos(math.pi * epoch / max_epoch))
 
 
-def quad_loss(z_recon, x_pca, y_bott, y_gt, X_dec, epoch, pw):
+def quad_loss(z_recon, x_pca, y_bott, y_gt, X_dec, epoch, pw, *,
+              passivity_weight=PASSIVITY_WEIGHT):
     ramp     = _ramp(epoch)
     L_recon  = F.mse_loss(z_recon, x_pca)
     L_phys   = torch.mean(pw * (y_bott - y_gt)**2)
-    L_passiv = passivity_loss(X_dec)
-    L_total  = 1.0*L_recon + 15.0*L_phys + 5.0*L_passiv*ramp
+    L_passiv = passivity_loss(X_dec if passivity_weight else X_dec.detach())
+    L_total  = 1.0*L_recon + 15.0*L_phys + passivity_weight*L_passiv*ramp
     return L_total, {'L_recon': L_recon.item(), 'L_phys': L_phys.item(),
                      'L_passiv': L_passiv.item(), 'L_smooth': 0.0,
                      'L_total': L_total.item()}
@@ -246,7 +249,8 @@ def _augment_pca_scores(x_pca: torch.Tensor, sigma: float = AUG_SIGMA) -> torch.
 # Training
 # ─────────────────────────────────────────────────────────────────────────────
 def train_piae(model, train_loader, val_loader, y_scalers, log_idx,
-               device, epochs=500, lr=1e-3, seed=42):
+               device, epochs=500, lr=1e-3, seed=42, *,
+               passivity_weight=PASSIVITY_WEIGHT):
     torch.manual_seed(seed); np.random.seed(seed)
     pw        = torch.tensor(PHYS_WEIGHTS, dtype=torch.float32, device=device)
     optimizer = optim.Adam(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -266,7 +270,9 @@ def train_piae(model, train_loader, val_loader, y_scalers, log_idx,
             xb_noisy = _augment_pca_scores(xb)     # corrupted input
             optimizer.zero_grad()
             zr, yh, Xd, _ = model(xb_noisy)        # forward on noisy input
-            Lt, comp = quad_loss(zr, xb, yh, yb, Xd, ep, pw)  # recon target = clean xb
+            Lt, comp = quad_loss(
+                zr, xb, yh, yb, Xd, ep, pw, passivity_weight=passivity_weight
+            )  # recon target = clean xb
             Lt.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
@@ -279,7 +285,9 @@ def train_piae(model, train_loader, val_loader, y_scalers, log_idx,
             for xb, yb in val_loader:
                 xb, yb = xb.to(device), yb.to(device)
                 zr, yh, Xd, _ = model(xb)
-                Lt, _ = quad_loss(zr, xb, yh, yb, Xd, ep, pw)
+                Lt, _ = quad_loss(
+                    zr, xb, yh, yb, Xd, ep, pw, passivity_weight=passivity_weight
+                )
                 vt += Lt.item() * len(xb)
                 yp = _inverse(yh.cpu().numpy(), y_scalers, log_idx)
                 yt = _inverse(yb.cpu().numpy(), y_scalers, log_idx)
@@ -378,7 +386,7 @@ def bottleneck_report(model, loader, device):
     for i, name in enumerate(TARGET_COLS):
         col = bv[:, i]
         lo  = (col < -3.0).mean()*100; hi = (col > 3.0).mean()*100
-        risk = "⚠️  HIGH" if (lo>5 or hi>5) else "✅  OK"
+        risk = "HIGH" if (lo>5 or hi>5) else "OK"
         print(f"  {name:>6s}  min={col.min():>7.4f}  max={col.max():>7.4f}  "
               f"<-3={lo:>6.2f}%  >3={hi:>6.2f}%  {risk}")
 
@@ -417,7 +425,7 @@ def plot_training_curves(history, plot_dir):
     hist_df['val_mape']  = history['val_mape']
     csv_save(hist_df, out)
     plt.tight_layout(); plt.savefig(out, dpi=150, bbox_inches='tight'); plt.close()
-    print(f"[piae] Training curves → '{out}'")
+    print(f"[piae] Training curves: '{out}'")
 
 
 def plot_decoder_validation(model, loader, device, plot_dir, n_samples=3):
@@ -452,7 +460,7 @@ def plot_decoder_validation(model, loader, device, plot_dir, n_samples=3):
             rec[f'{title.replace(" ","_")}_decoded'] = Xd[row, sl]
         csv_save(rec, out, suffix=f'__sample{row+1}')
     plt.tight_layout(); plt.savefig(out, dpi=150, bbox_inches='tight'); plt.close()
-    print(f"[piae] Decoder validation → '{out}'")
+    print(f"[piae] Decoder validation: '{out}'")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Top-level runner
@@ -499,5 +507,5 @@ def run(pca_dir:    str = "data/pca_artifacts",
         'history':          history,
         'dim_pca':          dim_pca,
     }, ckpt_path)
-    print(f"\n[piae] ✅ Checkpoint saved → '{ckpt_path}'  (best ep {best_ep}/{epochs})")
+    print(f"\n[piae] Checkpoint saved: '{ckpt_path}'  (best ep {best_ep}/{epochs})")
     return ckpt_path

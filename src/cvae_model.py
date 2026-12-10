@@ -272,9 +272,9 @@ def _augment_pca_scores(x_pca: torch.Tensor, sigma: float = AUG_SIGMA) -> torch.
 # ─────────────────────────────────────────────────────────────────────────────
 # Training
 # ─────────────────────────────────────────────────────────────────────────────
-def _smape_obs(y_pred_phys, y_true_phys):
-    p = y_pred_phys[:, OBS_IDX]
-    t = y_true_phys[:, OBS_IDX]
+def _smape_obs(y_pred_phys, y_true_phys, target_idx=OBS_IDX):
+    p = y_pred_phys[:, target_idx]
+    t = y_true_phys[:, target_idx]
     return np.mean(200.0 * np.abs(p - t) / (np.abs(t) + np.abs(p) + 1e-8))
 
 def train_cvae(model, train_loader, val_loader, y_scalers, log_idx, device, epochs=500, lr=1e-3, seed=42):

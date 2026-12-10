@@ -1,0 +1,16 @@
+noise_relative_rms,shared_model,Rav_model,Ldv_model
+0.0,20pc,20pc,20pc
+1e-08,20pc,20pc,20pc
+1e-07,20pc,20pc,20pc
+1.5e-07,20pc,20pc,20pc
+2.5e-07,20pc,10pc,20pc
+3e-07,20pc,10pc,20pc
+3.5e-07,10pc,10pc,20pc
+4.5e-07,10pc,10pc,20pc
+5.5e-07,10pc,10pc,20pc
+7e-07,10pc,10pc,10pc
+9e-07,10pc,10pc,10pc
+1e-06,10pc,10pc,10pc
+1e-05,10pc,10pc,10pc
+0.0001,10pc,10pc,10pc
+0.001,10pc,10pc,10pc

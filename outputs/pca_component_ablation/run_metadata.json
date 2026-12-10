@@ -1,0 +1,152 @@
+{
+  "input_files": {
+    "ssec_pca_final_v2.csv": {
+      "path": "E:\\research_works\\semiconinterp\\data\\processed\\ssec_pca_final_v2.csv",
+      "sha256": "69ba31e93523e127f6aff6e485e04beee22afe7891244dbbcfd008d05b9128dc"
+    },
+    "ssec_pca_30pc_diag.csv": {
+      "path": "E:\\research_works\\semiconinterp\\data\\processed\\ssec_pca_30pc_diag.csv",
+      "sha256": "755c11b35a674195bea04e8a21e4e4a749124e6b0460473d94d2098e576baa7f"
+    },
+    "pca_score_scaler_params.npz": {
+      "path": "E:\\research_works\\semiconinterp\\data\\pca_artifacts\\pca_score_scaler_params.npz",
+      "sha256": "5e695ca4d6e0f9affa26dfc6dd02b381dce0bdf074326bb4d302e61d1f6affd0"
+    },
+    "split_train_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_train_idx.npy",
+      "sha256": "bbe7b51fce9839acc884ef9b4ecb61dc2735ee7c80ae6a0aa0fe9310fab9e71f"
+    },
+    "split_val_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_val_idx.npy",
+      "sha256": "ae4f12233c15f4e64dd6f419277cda0c7cf8d4533247ce75cab5d265d7bedc5e"
+    },
+    "split_test_idx.npy": {
+      "path": "E:\\research_works\\semiconinterp\\data\\splits\\split_test_idx.npy",
+      "sha256": "8032e919e1d5b69d4ee72b0093009f783f3678f4d30f863fa7df443c8220fbe3"
+    }
+  },
+  "max_abs_difference_in_first_10_scores": 0.0,
+  "score_mean": [
+    -1.0411988731513183e-15,
+    -1.8271098919545432e-17,
+    2.0846816336675796e-16,
+    9.065764012510564e-17,
+    -1.1673202087487361e-17,
+    6.807253173844531e-17,
+    -9.984870073610961e-17,
+    1.0452749776845849e-16,
+    -7.503918121796817e-18,
+    -6.550315845288423e-17,
+    1.0764058295491858e-16,
+    -2.598714894069027e-17,
+    2.0316709624181226e-17,
+    -1.2913529372810778e-17,
+    -1.9775228082037036e-17,
+    4.251559421979729e-18,
+    1.075014333503813e-17,
+    -1.0235596472578974e-17,
+    1.6288170589081766e-17,
+    -2.302642513666932e-17,
+    -2.438730021497066e-17,
+    8.515970511854028e-18,
+    1.680919943167214e-18,
+    -1.226990049741599e-17,
+    -4.4178614662723124e-17,
+    -4.141729741906947e-18,
+    1.9441143283056305e-17,
+    5.770228449532134e-18,
+    3.492278458836499e-17,
+    -1.2079786130489484e-18
+  ],
+  "score_std": [
+    33.94909400890702,
+    27.419105807177015,
+    21.609787294256748,
+    11.543878869016778,
+    8.02852533835605,
+    6.13159657504689,
+    1.085114999158178,
+    1.0544785638690366,
+    0.9669482037244108,
+    0.30016886644203494,
+    0.1439516651518571,
+    0.12471660133635011,
+    0.04171120873737856,
+    0.025069546409243134,
+    0.020893440367665515,
+    0.014635279825401167,
+    0.008388236557278744,
+    0.006810732284264201,
+    0.001970884761577111,
+    0.001698239232865093,
+    0.0012755586176853527,
+    0.0003649156919238692,
+    0.0002967249153648109,
+    0.0002746298912197244,
+    7.62280215981971e-05,
+    6.479620713075674e-05,
+    4.235977215940683e-05,
+    2.5913928260725783e-05,
+    2.3780826049052415e-05,
+    2.368487537633944e-05
+  ],
+  "target_scaling": {
+    "Rav": {
+      "mean": 55.03629160554068,
+      "scale": 26.033863530872306,
+      "log10": false
+    },
+    "Ldv": {
+      "mean": 0.6765939908013614,
+      "scale": 0.25572818410637466,
+      "log10": true
+    }
+  },
+  "device": "cpu",
+  "torch_version": "2.11.0+cpu",
+  "seed": 42,
+  "epochs": 500,
+  "cpu_threads": 4,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "min_learning_rate": 1e-05,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "pca_augmentation_std": 0.05,
+  "input_dim": 30,
+  "targets": [
+    "Rav",
+    "Ldv"
+  ],
+  "target_weights": [
+    1.0,
+    1.0
+  ],
+  "checkpoint_metric": "validation SMAPE across Ra and Ld",
+  "training_ra_quartiles_ohm": [
+    32.33232498168945,
+    54.98680114746094,
+    77.63999938964844
+  ],
+  "training_target_medians": {
+    "Rav": 54.98680114746094,
+    "Ldv": 5.512500047683716
+  },
+  "runs": {
+    "10pc": {
+      "n_components": 10,
+      "best_epoch": 50,
+      "best_val_smape_pct": 23.83957836892585
+    },
+    "20pc": {
+      "n_components": 20,
+      "best_epoch": 54,
+      "best_val_smape_pct": 19.177717385747304
+    },
+    "30pc": {
+      "n_components": 30,
+      "best_epoch": 17,
+      "best_val_smape_pct": 20.910715198226942
+    }
+  }
+}
